@@ -128,7 +128,7 @@ async function stripe(url,body){
 app.post('/api/donate',express.json(),async(req,res)=>{
   const {amount,agree}=req.body||{};
   if(!SK)return res.status(503).send('Tips are not set up yet.');
-  if(!Number.isInteger(amount)||amount<1||amount>10||agree!==true)return res.status(400).send('Choose £1 to £10 and tick the box.');
+  if(!Number.isInteger(amount)||amount<1||amount>100||agree!==true)return res.status(400).send('Choose £1 to £100 and tick the box.');
   const site=`${req.protocol}://${req.get('host')}`;
   try{
     const s=await stripe('checkout/sessions',{mode:'payment',success_url:site+'/thank-you?session_id={CHECKOUT_SESSION_ID}',cancel_url:site+'/donation',
